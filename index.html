@@ -302,6 +302,16 @@ html.loading{overflow:hidden}
 .cert{position:relative;border-radius:var(--r-lg);padding:32px;background:var(--grad);color:var(--ink);overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 40px 80px -30px rgba(140,210,208,.35)}
 .cert::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at var(--mx,30%) var(--my,20%),rgba(255,255,255,.55),transparent 60%);mix-blend-mode:soft-light;pointer-events:none}
 .cert-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px}
+.cert{display:block;text-decoration:none}
+.cert-top>span{white-space:nowrap}
+.cert-top{gap:12px}
+@media (max-width:480px){.cv-x{display:none}.cert-top{font-size:11px}}
+.cert-verify{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(13,18,19,.22);border-radius:999px;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.cert-verify i{font-style:normal;display:inline-block;transition:transform .4s var(--ease)}
+.cert:hover .cert-verify,.cert:focus-visible .cert-verify{background:rgba(13,18,19,.08);border-color:rgba(13,18,19,.4)}
+.cert:hover .cert-verify i,.cert:focus-visible .cert-verify i{transform:translate(3px,-3px)}
+.cert:focus-visible{outline:2px solid var(--aqua);outline-offset:4px}
+.cert-date{display:block;margin-top:2px;font-family:var(--mono);font-size:12px;opacity:.6}
 .cert-g{display:flex;gap:4px}
 .cert-g i{width:10px;height:10px;border-radius:50%}
 .cert h3{margin:40px 0 8px;font-weight:500;font-size:clamp(30px,2.6vw,40px);line-height:1.08;letter-spacing:-.018em}
@@ -707,12 +717,12 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
       </div>
     </div>
     <aside class="cert-col" aria-label="Certifications">
-      <div class="cert" id="cert">
-        <div class="cert-top"><span>Professional Certificate</span></div>
+      <a class="cert" id="cert" href="https://coursera.org/verify/professional-cert/M30H61QHOFL5" target="_blank" rel="noopener" aria-label="Google UX Design Professional Certificate, verify on Coursera (opens in a new tab)">
+        <div class="cert-top"><span>Professional Certificate</span><span class="cert-verify">Verify<span class="cv-x"> credential</span> <i aria-hidden="true">↗</i></span></div>
         <h3>Google <em>UX Design</em></h3>
         <p>Research, wireframing, prototyping and usability testing.</p>
-        <div class="cert-foot"><div><span>Issued by</span><b>Google · Coursera</b></div><span class="cert-seal" role="img" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span></div>
-      </div>
+        <div class="cert-foot"><div><span>Issued by</span><b>Google · Coursera</b><span class="cert-date">June 2025</span></div><span class="cert-seal" role="img" aria-label="Google"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span></div>
+      </a>
     </aside>
   </div>
 </section>
