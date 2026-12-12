@@ -1,7 +1,14 @@
-// Upstash Redis over REST. Works with the env vars Vercel adds when you connect
-// "Upstash for Redis" (KV_REST_API_URL / KV_REST_API_TOKEN) or Upstash's own names.
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Upstash Redis over REST. Finds the connection whatever prefix Vercel gave it
+// (KV_REST_API_URL, UPSTASH_REDIS_REST_URL, or a custom one like STORAGE_KV_REST_API_URL).
+function pick(suffixes) {
+  for (const suf of suffixes) {
+    if (process.env[suf]) return process.env[suf];
+    const k = Object.keys(process.env).find(k => k.endsWith('_' + suf));
+    if (k && process.env[k]) return process.env[k];
+  }
+}
+const URL_ = pick(['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']);
+const TOKEN = pick(['KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN']);
 
 async function redis(cmds) {
   if (!URL_ || !TOKEN) throw new Error('storage-missing');
